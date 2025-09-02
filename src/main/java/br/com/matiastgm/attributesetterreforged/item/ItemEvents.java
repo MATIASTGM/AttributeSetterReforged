@@ -5,6 +5,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.event.ItemAttributeModifierEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -27,12 +28,13 @@ public final class ItemEvents {
 
         EquipmentSlot slot = event.getSlotType();
 
-        // MAIN/OFF HAND: dano e velocidade de ataque (override total)
+        // --- MÃOS: dano e velocidade (override total)
+        // Se quiser só MAINHAND, troque a linha abaixo por: (slot == EquipmentSlot.MAINHAND)
         if (slot == EquipmentSlot.MAINHAND || slot == EquipmentSlot.OFFHAND) {
             Double dmg = GearOverrides.baseDamageOf(itemId);
             if (dmg != null) {
                 Attribute attr = Attributes.ATTACK_DAMAGE;
-                event.removeAttribute(attr); // remove vanilla
+                event.removeAttribute(attr);
                 event.addModifier(attr, new AttributeModifier(
                         stableUUID(itemId, slot, "dmg"),
                         "ASR_BaseDamage",
@@ -44,7 +46,7 @@ public final class ItemEvents {
             Double spd = GearOverrides.attackSpeedOf(itemId);
             if (spd != null) {
                 Attribute attr = Attributes.ATTACK_SPEED;
-                event.removeAttribute(attr); // remove vanilla
+                event.removeAttribute(attr);
                 event.addModifier(attr, new AttributeModifier(
                         stableUUID(itemId, slot, "spd"),
                         "ASR_AttackSpeed",
@@ -54,30 +56,35 @@ public final class ItemEvents {
             }
         }
 
-        // Peças de armadura: ARMOR e ARMOR_TOUGHNESS (override total)
-        if (slot == EquipmentSlot.HEAD || slot == EquipmentSlot.CHEST || slot == EquipmentSlot.LEGS || slot == EquipmentSlot.FEET) {
-            Double armor = GearOverrides.armorOf(itemId);
-            if (armor != null) {
-                Attribute attr = Attributes.ARMOR;
-                event.removeAttribute(attr);
-                event.addModifier(attr, new AttributeModifier(
-                        stableUUID(itemId, slot, "armor"),
-                        "ASR_Armor",
-                        armor,
-                        AttributeModifier.Operation.ADDITION
-                ));
-            }
+        // --- ARMADURAS: aplicar APENAS no slot correspondente da peça ---
+        if (stack.getItem() instanceof ArmorItem armor) {
+            // 1.20.1: o tipo da peça expõe o slot correto (HEAD/CHEST/LEGS/FEET)
+            EquipmentSlot armorSlot = armor.getType().getSlot();
 
-            Double tough = GearOverrides.armorToughnessOf(itemId);
-            if (tough != null) {
-                Attribute attr = Attributes.ARMOR_TOUGHNESS;
-                event.removeAttribute(attr);
-                event.addModifier(attr, new AttributeModifier(
-                        stableUUID(itemId, slot, "armortough"),
-                        "ASR_ArmorToughness",
-                        tough,
-                        AttributeModifier.Operation.ADDITION
-                ));
+            if (slot == armorSlot) {
+                Double armorVal = GearOverrides.armorOf(itemId);
+                if (armorVal != null) {
+                    Attribute attr = Attributes.ARMOR;
+                    event.removeAttribute(attr);
+                    event.addModifier(attr, new AttributeModifier(
+                            stableUUID(itemId, slot, "armor"),
+                            "ASR_Armor",
+                            armorVal,
+                            AttributeModifier.Operation.ADDITION
+                    ));
+                }
+
+                Double tough = GearOverrides.armorToughnessOf(itemId);
+                if (tough != null) {
+                    Attribute attr = Attributes.ARMOR_TOUGHNESS;
+                    event.removeAttribute(attr);
+                    event.addModifier(attr, new AttributeModifier(
+                            stableUUID(itemId, slot, "armortough"),
+                            "ASR_ArmorToughness",
+                            tough,
+                            AttributeModifier.Operation.ADDITION
+                    ));
+                }
             }
         }
     }

@@ -17,7 +17,7 @@ public final class CommonEvents {
     @SubscribeEvent
     public void onServerStarting(ServerStartingEvent evt) {
         AttributeOverrides.loadAll(evt.getServer()); // entidades
-        GearOverrides.saveAll(evt.getServer()); // items
+        GearOverrides.loadAll(evt.getServer()); // items
         AttributeSetterReforged.LOGGER.info("[{}] Overrides carregados do disco.",
                 AttributeSetterReforged.MODID);
     }
