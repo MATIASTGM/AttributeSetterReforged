@@ -1,4 +1,4 @@
-package br.com.matiastgm.attributesetterreforged.command;
+package br.com.matiastgm.attributesetterreforged.entity.command;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.DoubleArgumentType;

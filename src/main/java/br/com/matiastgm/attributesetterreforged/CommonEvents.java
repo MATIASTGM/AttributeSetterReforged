@@ -1,6 +1,9 @@
 package br.com.matiastgm.attributesetterreforged;
 
-import br.com.matiastgm.attributesetterreforged.command.AtributoCommands;
+import br.com.matiastgm.attributesetterreforged.entity.AttributeOverrides;
+import br.com.matiastgm.attributesetterreforged.entity.command.AtributoCommands;
+import br.com.matiastgm.attributesetterreforged.item.GearOverrides;
+import br.com.matiastgm.attributesetterreforged.item.command.GearCommands;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraftforge.event.RegisterCommandsEvent;
@@ -13,7 +16,8 @@ public final class CommonEvents {
 
     @SubscribeEvent
     public void onServerStarting(ServerStartingEvent evt) {
-        AttributeOverrides.loadAll(evt.getServer());
+        AttributeOverrides.loadAll(evt.getServer()); // entidades
+        GearOverrides.saveAll(evt.getServer()); // items
         AttributeSetterReforged.LOGGER.info("[{}] Overrides carregados do disco.",
                 AttributeSetterReforged.MODID);
     }
@@ -21,6 +25,7 @@ public final class CommonEvents {
     @SubscribeEvent
     public void onRegisterCommands(RegisterCommandsEvent evt) {
         AtributoCommands.register(evt.getDispatcher());
+        GearCommands.register(evt.getDispatcher());
     }
 
     @SubscribeEvent

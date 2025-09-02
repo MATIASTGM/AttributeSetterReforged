@@ -1,5 +1,6 @@
-package br.com.matiastgm.attributesetterreforged;
+package br.com.matiastgm.attributesetterreforged.entity;
 
+import br.com.matiastgm.attributesetterreforged.AttributeSetterReforged;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonObject;

@@ -1,11 +1,9 @@
-package br.com.matiastgm.attributesetterreforged.command;
+package br.com.matiastgm.attributesetterreforged.entity.command;
 
-import br.com.matiastgm.attributesetterreforged.AttributeOverrides;
+import br.com.matiastgm.attributesetterreforged.entity.AttributeOverrides;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.arguments.ResourceLocationArgument;
-import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 
